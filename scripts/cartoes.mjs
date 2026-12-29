@@ -8,8 +8,8 @@ const LINHAS = 8; // linhas da nota; a última junta o que sobrou
 const SEMANAS = 13;
 
 const TEMAS = {
-  light: { texto: "#262272", fraco: "#5f5b9c", linha: "#b9b7d8", sobra: "#d0142c", cores: ["#262272", "#ffd84a", "#ffa9bf", "#9cc6f5", "#8f8ae0", "#ffc9a3", "#a9dcc0", "#cfcde6"] },
-  dark: { texto: "#efedff", fraco: "#aaa6dc", linha: "#4a4780", sobra: "#ff6b7d", cores: ["#6a63e8", "#ffec85", "#ffb9cb", "#a9cef7", "#a7a2f0", "#ffcfae", "#b2e2c8", "#d9d7ee"] },
+  light: { texto: "#262272", fraco: "#5f5b9c", linha: "#b9b7d8", cores: ["#262272", "#ffd84a", "#ffa9bf", "#9cc6f5", "#8f8ae0", "#ffc9a3", "#a9dcc0", "#cfcde6"] },
+  dark: { texto: "#efedff", fraco: "#aaa6dc", linha: "#4a4780", cores: ["#6a63e8", "#ffec85", "#ffb9cb", "#a9cef7", "#a7a2f0", "#ffcfae", "#b2e2c8", "#d9d7ee"] },
 };
 const TINTA = "#262272"; // escrita em cima do papel colorido, igual nos dois temas
 const CARIMBO = "#d0142c";
@@ -18,23 +18,21 @@ const CANARIO = "#ffec85";
 const IDIOMAS = {
   en: {
     num: (n, casas = 2) => n.toFixed(casas),
-    titulo: ["I build software where the", "numbers have to add up."],
-    pedido: ["R$ 100.00 in", "3", "payments"], parcela: (n) => `Payment ${n}`, total: "Total",
-    heroi: "I build software where the numbers have to add up. R$ 100.00 in 3 payments: 33.33, 33.33 and 33.34. The last payment takes the missing cent.",
+    titulo: ["I turn ideas into", "websites, apps and systems."],
+    total: "Total",
+    folhas: ["Websites", "Apps", "Systems"],
+    heroi: "I turn ideas into websites, apps and systems.",
     fonte: (n) => `Code in my ${n} public repositories, by size`, outras: "Other",
-    sobra: (soma, falta) => falta > 0 ? `The lines added up to ${soma}. The last one took the missing ${falta.toFixed(2)}.` : `The lines added up to ${soma}. The last one gave back ${(-falta).toFixed(2)}.`,
-    certo: "This time the lines added up on their own.",
     atividade: (n) => n === 1 ? "contribution" : "contributions", periodo: "in the last 12 months", semanas: `Last ${SEMANAS} weeks, one slip per contribution`,
     meses: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   },
   pt: {
     num: (n, casas = 2) => n.toFixed(casas).replace(".", ","),
-    titulo: ["Faço sistemas em que", "a conta precisa fechar."],
-    pedido: ["R$ 100,00 em", "3", "vezes"], parcela: (n) => `${n}ª parcela`, total: "Total",
-    heroi: "Faço sistemas em que a conta precisa fechar. R$ 100,00 em 3 vezes: 33,33, 33,33 e 33,34. A última parcela leva o centavo que falta.",
+    titulo: ["Transformo ideias em", "sites, apps e sistemas."],
+    total: "Total",
+    folhas: ["Sites", "Apps", "Sistemas"],
+    heroi: "Transformo ideias em sites, apps e sistemas.",
     fonte: (n) => `Código dos meus ${n} repositórios públicos, por tamanho`, outras: "Outras",
-    sobra: (soma, falta) => falta > 0 ? `As linhas somaram ${soma}. A última levou o ${falta.toFixed(2).replace(".", ",")} que faltava.` : `As linhas somaram ${soma}. A última devolveu ${(-falta).toFixed(2).replace(".", ",")}.`,
-    certo: "Desta vez as linhas fecharam sozinhas.",
     atividade: (n) => n === 1 ? "contribuição" : "contribuições", periodo: "nos últimos 12 meses", semanas: `Últimas ${SEMANAS} semanas, uma via por contribuição`,
     meses: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
   },
@@ -94,45 +92,44 @@ function svg(largura, altura, titulo, corpo, css = "") {
 }
 
 // ---------- abertura ----------
+/** As três folhas: um site, um app e um sistema, cada um desenhado em linha. */
+export function ideias(t, topo = 0) {
+  const L = 1280, vao = 14, lf = (L - vao * 2) / 3, af = 306;
+  const atrasos = new Set();
+  const traco = (d, atraso) => (atrasos.add(atraso), `<path class="d d${atraso * 10}" pathLength="1" d="${d}"/>`);
+  const caixa = (x, y, l, a, r) => `M${x + r} ${y}h${l - r * 2}a${r} ${r} 0 0 1 ${r} ${r}v${a - r * 2}a${r} ${r} 0 0 1 ${-r} ${r}h${r * 2 - l}a${r} ${r} 0 0 1 ${-r} ${-r}v${r * 2 - a}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+  const desenhos = [
+    // site: janela do navegador, título, botão e uma foto
+    [traco(caixa(30, 30, 357, 186, 12), 0) + traco("M30 66h357", 0.3) + traco("M48 48h.1M66 48h.1M84 48h.1", 0.4) + traco("M54 98h148M54 126h104", 0.5) + traco("M238 88h126v104h-126zM238 176l38-40 28 28 20-18 40 40", 0.7),
+      caixa(52, 154, 104, 38, 6)],
+    // app: um celular com uma lista e um aviso chegando
+    [traco(caixa(246, 26, 138, 254, 20), 0) + traco("M298 46h34", 0.3) + traco("M268 84h.1M292 84h68M268 122h.1M292 122h50M268 160h.1M292 160h62", 0.5) + traco(caixa(30, 46, 178, 76, 14), 0.7) + traco("M52 74h84M52 98h128", 0.9),
+      caixa(266, 216, 98, 40, 20)],
+    // sistema: duas telas conversando com o mesmo banco de dados
+    [traco(caixa(30, 34, 132, 82, 10), 0) + traco("M76 138h40M96 116v22", 0.2) + traco(caixa(64, 158, 44, 62, 8), 0.3) + traco("M290 64a47 18 0 0 1 94 0a47 18 0 0 1 -94 0v116a47 18 0 0 0 94 0v-116M290 102a47 18 0 0 0 94 0M290 141a47 18 0 0 0 94 0", 0.5) + traco("M162 75h64v47h64M108 195h118v-73", 0.9),
+      "M226 108a14 14 0 1 0 .1 0z"],
+  ];
+  const cores = [CANARIO, "#ffb9cb", "#a9cef7"];
+  const corpo = desenhos.map(([linhas, vermelho], i) => {
+    const x = r1(i * (lf + vao));
+    return `<g transform="translate(${x} ${topo})"><g class="f f${i}">${folha(0, 0, r1(lf), af, cores[i], 8)}` +
+      `<g fill="none" stroke="${TINTA}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${linhas}</g>` +
+      `<path class="v v${i}" fill="${CARIMBO}" d="${vermelho}"/>${escrever(t.folhas[i], 28, 278, 54, "titulo", TINTA)}</g></g>`;
+  }).join("");
+  // uma volta de 12 s: as folhas sobem, o desenho se faz, o vermelho entra e tudo espera
+  const css = ".f,.v{animation:12s infinite both}.d{stroke-dasharray:1;animation:12s infinite both}" +
+    // o atraso fica dentro da volta, para tudo recomeçar junto
+    [...atrasos].map((a) => { const p = r1(8 + (a / 12) * 100); return `.d${a * 10}{animation-name:d${a * 10}}@keyframes d${a * 10}{0%,${p}%{stroke-dashoffset:1;opacity:0}${r1(p + 0.1)}%{opacity:1}${r1(p + 10)}%,100%{stroke-dashoffset:0;opacity:1}}`; }).join("") +
+    [1, 5, 9].map((p, i) => `.f${i}{animation-name:f${i}}@keyframes f${i}{0%,${p}%{transform:translateY(${af + 20}px);animation-timing-function:cubic-bezier(.2,.9,.3,1)}${p + 6}%,96%{transform:none;animation-timing-function:ease-in}100%{transform:translateY(${af + 20}px)}}`).join("") +
+    [26, 30, 34].map((p, i) => `.v{transform-box:fill-box;transform-origin:center}.v${i}{animation-name:v${i}}@keyframes v${i}{0%,${p}%{transform:scale(0)}${p + 2}%{transform:scale(1.18)}${p + 3.5}%,100%{transform:none}}`).join("");
+  return { corpo, css, L, af };
+}
+
 function abertura(t, tema) {
-  const L = 1280, vao = 14, lf = (L - vao * 2) / 3, af = 244;
-  const corpoTitulo = Math.min(...t.titulo.map((l) => (L - 4) / medir(l, "titulo", 1)));
-  let c = t.titulo.map((l, i) => escrever(l, 0, corpoTitulo * (0.76 + i * 0.95), corpoTitulo, "titulo", tema.texto)).join("");
-
-  // R$ 100,00 em [3] vezes
-  const base = Math.round(corpoTitulo * 1.95) + 88, topo = base + 34, tam = 46;
-  let x = medir(t.pedido[0], "forte", tam) + 14;
-  c += escrever(t.pedido[0], 0, base, tam, "forte", tema.texto);
-  c += `<rect x="${r1(x)}" y="${base - 45}" width="56" height="58" fill="${CANARIO}"/>` + escrever(t.pedido[1], x + 28, base, tam, "forte", TINTA, { lado: "meio" });
-  c += escrever(t.pedido[2], x + 70, base, tam, "forte", tema.texto);
-
-  // o total sobe a cada parcela, e só fecha com o centavo
-  const totais = [33.33, 66.66, 99.99, 100].map((n) => t.num(n)), passo = 70;
-  const larguraTotal = medir("100.00", "forte", tam, true);
-  c += escrever(t.total, L - larguraTotal - 18, base, tam, "forte", tema.fraco, { lado: "fim" });
-  c += `<clipPath id="jt"><rect x="${r1(L - larguraTotal - 10)}" y="${base - 46}" width="${r1(larguraTotal + 14)}" height="60"/></clipPath>`;
-  c += `<g clip-path="url(#jt)"><g transform="translate(0 ${-passo * 3})"><g class="total">${totais.map((n, i) => escrever(n, L, base + i * passo, tam, "forte", tema.texto, { lado: "fim", tabular: true })).join("")}</g></g></g>`;
-
-  const numero = t.num(33.33), tn = Math.min(190, (lf - 56) / medir(numero, "numero", 1, true));
-  const casa = medir("0", "numero", tn, true), bn = topo + af - 36;
-  for (let i = 0; i < 3; i++) {
-    const xf = i * (lf + vao), ultima = i === 2, xn = xf + (lf - medir(numero, "numero", tn, true)) / 2;
-    let f = folha(xf, topo, lf, af, CANARIO, 8) + escrever(t.parcela(i + 1), xf + 28, topo + 46, 36, "forte", TINTA);
-    f += escrever(ultima ? numero.slice(0, -1) : numero, xn, bn, tn, "numero", TINTA, { tabular: true });
-    if (ultima) {
-      const xc = xn + medir(numero.slice(0, -1), "numero", tn, true);
-      f += `<clipPath id="jc"><rect x="${r1(xc - 4)}" y="${topo + 56}" width="${r1(casa + 8)}" height="${af - 56}"/></clipPath>`;
-      f += `<g clip-path="url(#jc)"><g class="cai4">${escrever("4", xc, bn, tn, "numero", CARIMBO, { tabular: true })}</g><g opacity="0" class="cai3">${escrever("3", xc, bn, tn, "numero", TINTA, { tabular: true })}</g></g>`;
-    }
-    c += `<g class="f f${i}">${f}</g>`;
-  }
-
-  const css = `.f{animation:12s infinite both}.f0{animation-name:f0}.f1{animation-name:f1}.f2{animation-name:f2}` +
-    [2, 10, 18].map((p, i) => `@keyframes f${i}{0%,${p}%{transform:translateY(${af + 20}px);animation-timing-function:cubic-bezier(.2,.9,.3,1)}${p + 6}%,95%{transform:none;animation-timing-function:ease-in}100%{transform:translateY(${af + 20}px)}}`).join("") +
-    `.total{animation:t 12s infinite both cubic-bezier(.3,.8,.3,1)}@keyframes t{0%,6%{transform:translateY(${passo * 4}px)}9%,14%{transform:translateY(${passo * 3}px)}17%,22%{transform:translateY(${passo * 2}px)}25%,40%{transform:translateY(${passo}px)}43%,95%{transform:none}100%{transform:translateY(${-passo}px)}}` +
-    `.cai4{animation:c4 12s infinite both}@keyframes c4{0%,38%{transform:translateY(${-af}px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}42%{transform:none;animation-timing-function:ease-out}43.5%{transform:translateY(-9px);animation-timing-function:ease-in}45%,100%{transform:none}}` +
-    `.cai3{animation:c3 12s infinite both}@keyframes c3{0%,40%{opacity:1;transform:none;animation-timing-function:ease-in}43%{opacity:1;transform:translateY(${af}px)}43.1%,100%{opacity:0;transform:translateY(${af}px)}}`;
-  return svg(L, topo + af + 2, t.heroi, c, css);
+  const L = 1280, corpoTitulo = Math.min(...t.titulo.map((l) => (L - 4) / medir(l, "titulo", 1)));
+  const titulo = t.titulo.map((l, i) => escrever(l, 0, corpoTitulo * (0.76 + i * 0.95), corpoTitulo, "titulo", tema.texto)).join("");
+  const topo = Math.round(corpoTitulo * 1.95) + 40, { corpo, css, af } = ideias(t, topo);
+  return svg(L, topo + af, t.heroi, titulo + corpo, css);
 }
 
 // ---------- linguagens ----------
@@ -143,17 +140,13 @@ export function fecharConta(bytes, linhas = LINHAS) {
   const itens = ordem.length > linhas ? [...ordem.slice(0, linhas - 1), [null, ordem.slice(linhas - 1).reduce((s, [, b]) => s + b, 0)]] : ordem;
   // em centésimos inteiros, para a soma não depender de número quebrado
   const partes = itens.map(([nome, b]) => ({ nome, c: Math.round((b / total) * 10000) }));
-  const soma = partes.reduce((s, p) => s + p.c, 0), falta = 10000 - soma;
-  if (falta) {
-    const quem = partes.at(-1).c + falta > 0 ? partes.at(-1) : partes[0];
-    quem.c += falta;
-    quem.sobra = true;
-  }
-  return { partes, soma, falta };
+  const falta = 10000 - partes.reduce((s, p) => s + p.c, 0);
+  if (falta) (partes.at(-1).c + falta > 0 ? partes.at(-1) : partes[0]).c += falta;
+  return { partes };
 }
 
 function linguagens(t, tema, { bytes, repos }) {
-  const L = 1280, vao = 6, { partes, soma, falta } = fecharConta(bytes);
+  const L = 1280, vao = 6, { partes } = fecharConta(bytes);
   let c = escrever(t.fonte(repos), 0, 38, 40, "texto", tema.fraco);
 
   // cada linguagem é uma folha do talão, na largura da sua parte
@@ -178,19 +171,14 @@ function linguagens(t, tema, { bytes, repos }) {
     const fimNome = xc + 46 + medir(nome, "texto", 40), inicioValor = xc + lc - medir(valor, "forte", 40, true);
     c += `<rect x="${xc}" y="${yl - 28}" width="28" height="28" fill="${tema.cores[i]}"/>` + escrever(nome, xc + 46, yl, 40, "texto", tema.texto);
     c += `<path d="M${r1(fimNome + 14)} ${yl - 3}H${r1(inicioValor - 12)}" stroke="${tema.linha}" stroke-width="3" stroke-dasharray="3 9"/>`;
-    if (p.sobra) {
-      const corte = valor.slice(0, -1);
-      c += escrever(corte, inicioValor, yl, 40, "forte", tema.texto, { tabular: true }) + escrever(valor.at(-1), xc + lc, yl, 40, "forte", tema.sobra, { lado: "fim", tabular: true });
-    } else c += escrever(valor, xc + lc, yl, 40, "forte", tema.texto, { lado: "fim", tabular: true });
+    c += escrever(valor, xc + lc, yl, 40, "forte", tema.texto, { lado: "fim", tabular: true });
   });
   const yt = y0 + (porColuna - 1) * passo + 36;
   c += `<path d="M0 ${yt}H${L}" stroke="${tema.texto}" stroke-width="3"/>`;
   c += escrever(t.total, 0, yt + 56, 44, "forte", tema.texto) + escrever(`${t.num(100)}%`, L, yt + 56, 44, "forte", tema.texto, { lado: "fim", tabular: true });
-  const recado = falta ? t.sobra(t.num(soma / 100), falta / 100) : t.certo;
-  c += escrever(recado, 0, yt + 112, 34, "texto", falta ? tema.sobra : tema.fraco);
 
   const lista = partes.map((p) => `${p.nome ?? t.outras} ${t.num(p.c / 100)}%`).join(", ");
-  return svg(L, yt + 126, `${t.fonte(repos)}: ${lista}.`, c, `.p{animation:p .7s cubic-bezier(.2,.9,.3,1) both}@keyframes p{from{transform:translateY(24px);opacity:0}}`);
+  return svg(L, yt + 72, `${t.fonte(repos)}: ${lista}.`, c, `.p{animation:p .7s cubic-bezier(.2,.9,.3,1) both}@keyframes p{from{transform:translateY(24px);opacity:0}}`);
 }
 
 // ---------- atividade ----------

@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/hero-pt-dark.svg">
-  <img src="art/hero-pt-light.svg" width="100%" alt="Faço sistemas em que a conta precisa fechar. Animação: R$ 100,00 em 3 vezes. Três folhas amarelas mostram 33,33 cada, e o total para em 99,99. Aí um 4 vermelho cai na última folha, que vira 33,34, e o total fecha em 100,00.">
+  <img src="art/hero-pt-light.svg" width="100%" alt="Transformo ideias em sites, apps e sistemas. Três folhas de papel entram e se desenham: uma janela de navegador, um celular e duas telas ligadas ao mesmo banco de dados.">
 </picture>
 
-Sou Gildo Neto. Estudo Ciência da Computação em João Pessoa e programo sistemas de estoque, vendas e finanças. Nesse assunto, um centavo errado aparece.
+Sou Gildo Neto. Estudo Ciência da Computação em João Pessoa e gosto de levar uma ideia até virar algo que as pessoas abrem e usam, de uma página simples a um sistema completo, com login e banco de dados.
 
 **Procuro estágio em desenvolvimento**, remoto ou fora do Brasil.
 
@@ -13,7 +13,7 @@ Sou Gildo Neto. Estudo Ciência da Computação em João Pessoa e programo siste
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/languages-pt-dark.svg">
-  <img src="art/languages-pt-light.svg" width="100%" alt="Linguagens mais usadas nos meus repositórios públicos, por tamanho do código, em forma de nota que soma 100,00%. TypeScript vem em primeiro.">
+  <img src="art/languages-pt-light.svg" width="100%" alt="Linguagens mais usadas nos meus repositórios públicos, por tamanho do código, com a parte de cada uma. TypeScript vem em primeiro.">
 </picture>
 
 Também estou estudando Java e estruturas de dados.
@@ -47,6 +47,12 @@ HTML, CSS, JavaScript, Python, SQLite
 ### [Prisma Bank](https://github.com/gildonetto/PrismaBank)
 
 Um banco digital de mentira em HTML, CSS e JavaScript puros, feito por um grupo de cinco no meu primeiro semestre na UNIPÊ.
+
+### Também fiz
+
+- **[Meu portfólio](https://gildo.duochunk.com.br/)**: um site em duas línguas, em HTML, CSS e JavaScript puros.
+- **Vídeos em 3D por código**: scripts em Python comandam o Blender, encaixam a legenda palavra por palavra e exportam com FFmpeg.
+- **Uma extensão de navegador** que envia informações das páginas direto para outro sistema, sem digitar tudo de novo.
 
 ## Atividade
 

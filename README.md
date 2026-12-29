@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/hero-en-dark.svg">
-  <img src="art/hero-en-light.svg" width="100%" alt="I build software where the numbers have to add up. Animation: R$ 100.00 in 3 payments. Three yellow slips show 33.33 each and the total stops at 99.99. Then a red 4 drops into the last slip, which becomes 33.34, and the total closes at 100.00.">
+  <img src="art/hero-en-light.svg" width="100%" alt="I turn ideas into websites, apps and systems. Three paper slips slide in and draw themselves: a browser window, a phone, and two screens sharing one database.">
 </picture>
 
-I'm Gildo Neto. I study Computer Science in João Pessoa, Brazil, and build inventory, sales and finance software. In this kind of work, one wrong cent shows.
+I'm Gildo Neto. I study Computer Science in João Pessoa, Brazil, and I like taking an idea all the way to something people can open and use, from a simple page to a full system with login and a database.
 
 **I'm looking for a software internship**, remote or abroad.
 
@@ -13,7 +13,7 @@ I'm Gildo Neto. I study Computer Science in João Pessoa, Brazil, and build inve
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/languages-en-dark.svg">
-  <img src="art/languages-en-light.svg" width="100%" alt="Most used languages in my public repositories, by code size, listed like a receipt that adds up to 100.00%. TypeScript comes first.">
+  <img src="art/languages-en-light.svg" width="100%" alt="Most used languages in my public repositories, by code size, listed with the share of each. TypeScript comes first.">
 </picture>
 
 I'm also studying Java and data structures.
@@ -47,6 +47,12 @@ HTML, CSS, JavaScript, Python, SQLite
 ### [Prisma Bank](https://github.com/gildonetto/PrismaBank)
 
 A pretend digital bank in plain HTML, CSS and JavaScript, built by a group of five in my first semester at UNIPÊ.
+
+### Also
+
+- **[My portfolio](https://gildo.duochunk.com.br/en/)**: a site in two languages, in plain HTML, CSS and JavaScript.
+- **3D videos made by code**: Python scripts drive Blender, time the captions word by word and export with FFmpeg.
+- **A browser extension** that sends information from web pages straight to another system, with no retyping.
 
 ## Activity
 

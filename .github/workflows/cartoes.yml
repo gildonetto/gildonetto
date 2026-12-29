@@ -1,0 +1,33 @@
+name: Cartões do README
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # todo dia, 3h17 em João Pessoa
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/cartoes.yml"]
+
+permissions:
+  contents: write
+
+concurrency: cartoes
+
+jobs:
+  desenhar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/cartoes.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Guardar se mudou
+        run: |
+          git add art
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza os cartões"
+          git pull --rebase
+          git push
